@@ -1,4 +1,4 @@
-import SignUpCard from "../components/sign-up-card";
+import SignUpCard from "../_components/sign-up-card";
 
 const SignUp = async () => {
 

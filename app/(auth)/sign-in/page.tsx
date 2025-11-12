@@ -1,5 +1,5 @@
 
-import SignInCard from "../components/sign-in-card";
+import SignInCard from "../_components/sign-in-card";
 
 const SignIn = async () => {
     return (

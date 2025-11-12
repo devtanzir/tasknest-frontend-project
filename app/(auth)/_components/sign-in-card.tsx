@@ -1,17 +1,9 @@
 "use client"
 import { FcGoogle } from "react-icons/fc";
 import { FaGithub } from "react-icons/fa";
-import DottedSeparator from "@/components/shared/dotted-separator";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -22,39 +14,31 @@ import {
   FormItem,
   FormMessage,
 } from "@/components/ui/form";
-import { registerSchema } from "../schema/schemas";
+import Link from "next/link";
+import DottedSeparator from "@/components/shared/dotted-separator";
 import { toast } from "sonner";
+import { loginSchema } from "../_schema/schemas";
 
 
-const SignUpCard = () => {
+const SignInCard = () => {
 
-  const form = useForm<z.infer<typeof registerSchema>>({
-    resolver: zodResolver(registerSchema),
+
+  const form = useForm<z.infer<typeof loginSchema>>({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
-      name: "",
       email: "",
       password: "",
     },
   });
 
-  const onSubmit = (values: z.infer<typeof registerSchema>) => {
-        toast.success(`Registration Done for ${values.name}`)
+  const onSubmit = (values: z.infer<typeof loginSchema>) => {
+    toast.success(`Login Successful for ${values.email}`)
   };
   return (
     <>
       <Card className="w-full h-full md:w-[487px] border-none shadow-none">
-        <CardHeader className="flex-col items-center justify-center text-center p-7">
-          <CardTitle className="text-2xl">Sign Up</CardTitle>
-          <CardDescription>
-            By signing up, you agree to our{" "}
-            <Link href={"/privacy"}>
-              <span className="text-blue-700">Privacy Policy</span>
-            </Link>{" "}
-            and{" "}
-            <Link href={"/terms"}>
-              <span className="text-blue-700">Terms and Conditions</span>
-            </Link>
-          </CardDescription>
+        <CardHeader className="flex items-center justify-center text-center p-7">
+          <CardTitle className="text-2xl">Welcome Back!</CardTitle>
         </CardHeader>
         <div className="px-7">
           <DottedSeparator />
@@ -62,22 +46,6 @@ const SignUpCard = () => {
         <CardContent className="p-7">
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <FormField
-                name="name"
-                control={form.control}
-                render={({ field }) => (
-                  <FormItem>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        type="text"
-                        placeholder="Enter your name"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
               <FormField
                 name="email"
                 control={form.control}
@@ -111,7 +79,7 @@ const SignUpCard = () => {
                 )}
               />
               <Button disabled={false} size={"lg"} className="w-full">
-                Register
+                Login
               </Button>
             </form>
           </Form>
@@ -140,15 +108,19 @@ const SignUpCard = () => {
           </Button>
         </CardContent>
         <div className="px-7">
-        <DottedSeparator />
+          <DottedSeparator />
         </div>
-                <CardContent className="p-7 flex items-center justify-center">
-                  <p>Already have an account? <Link className="text-blue-700" href={"/sign-in"}>Login</Link></p>
-                </CardContent>
-        
+        <CardContent className="p-7 flex items-center justify-center">
+          <p>
+            Don&apos;t have an account?{" "}
+            <Link className="text-blue-700" href={"/sign-up"}>
+              Sign Up
+            </Link>
+          </p>
+        </CardContent>
       </Card>
     </>
   );
 };
 
-export default SignUpCard;
+export default SignInCard;
